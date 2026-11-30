@@ -36,6 +36,7 @@ const servidor = http.createServer(async (req, res) => {
     if (req.url === '/api/categorias' && req.method === 'GET') {
         try{
         const linhas = await executarQueryNeon('SELECT * FROM categorias ORDER BY id_categoria')
+        console.log(linhas)
         if (linhas === null) return responderJSON(res, 500, { erro: 'Falha ao consultar o banco' })
         return responderJSON(res, 200, linhas)
         }
