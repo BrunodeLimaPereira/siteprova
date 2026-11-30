@@ -92,11 +92,14 @@ const servidor = http.createServer(async (req, res) => {
 })
 
 
-if(require.main === module)
-{
-servidor.listen(PORTA, () => {
-    console.log(`Loja do Zé rodando em http://localhost:${PORTA}`)
-})
+// Só inicia a porta se NÃO estiver rodando na Vercel (ambiente local)
+if (!process.env.VERCEL) {
+    servidor.listen(PORTA, () => {
+        console.log(`Loja do Zé rodando em http://localhost:${PORTA}`)
+    })
 }
 
-module.exports = (req, res) => servidor.emit('request', req, res)
+// Exporta o manipulador de requisições para a Vercel
+module.exports = (req, res) => {
+    servidor.emit('request', req, res)
+}
