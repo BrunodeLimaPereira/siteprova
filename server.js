@@ -34,9 +34,15 @@ function lerCorpo(req) {
 const servidor = http.createServer(async (req, res) => {
     // GET /api/categorias -> lista as categorias
     if (req.url === '/api/categorias' && req.method === 'GET') {
+        try{
         const linhas = await executarQueryNeon('SELECT * FROM categorias ORDER BY id_categoria')
         if (linhas === null) return responderJSON(res, 500, { erro: 'Falha ao consultar o banco' })
         return responderJSON(res, 200, linhas)
+        }
+        catch(error)
+        {
+            console.log(error)
+        }
     }
 
     // POST /api/categorias -> cadastra uma categoria nova
